@@ -1,282 +1,139 @@
 # GARUDA STRIKE: Battle for Sentosa Valley
 
-Action RPG perang third-person 3D untuk **Godot 4**. Bisa dimainkan di **PC** (keyboard & mouse) dan di **HP Android** (kontrol layar sentuh lengkap).
+A 3D third-person war RPG for **Godot 4**, playable on **PC** (keyboard + mouse) and **Android** (full touch controls).
 
-Kamu prajurit Pasukan Garuda yang dikirim ke **Lembah Sentosa**, lembah seluas 400 × 400 meter yang diduduki **Legiun Besi**. Rebut kembali desa, pos, bukit radio, depot amunisi dan benteng musuh, naikkan level, beli senjata baru, lalu kalahkan Kolonel Draven dan tank beratnya.
+You're a soldier of the Garuda Force, sent to retake Sentosa Valley from the Iron Legion. Capture the village, blow up the radio tower and ammo depot, level up, buy better guns, then take down Colonel Draven and his heavy tank.
 
-Semua aset dibuat sendiri secara prosedural, tanpa satu pun file dari luar:
-- **Model 3D** (prajurit, senjata, tank, rumah, tenda, pepohonan, jembatan) dibangun lewat kode.
-- **Tekstur PBR** (albedo + normal map) dibuat dengan skrip Python.
-- **Efek suara, ambience dan musik** juga disintesis dengan Python.
-- **Ikon aplikasi dan lambang elang** digambar lewat kode (SVG).
+Everything is made from scratch with code and scripts, no outside assets: 3D models, PBR textures, sound effects, ambience and music.
 
-![Menuju Desa Karang bersama regu](docs/screenshots/02_regu_menuju_desa.jpg)
+![Squad heading to the village](docs/screenshots/02_regu_menuju_desa.jpg)
 
 | | |
 |---|---|
-| ![Menu utama](docs/screenshots/01_menu_utama.jpg) | ![Pertempuran di Desa Karang](docs/screenshots/03_pertempuran_desa.jpg) |
-| ![Gerbang Benteng Besi dan tank Raksasa](docs/screenshots/04_benteng_besi.jpg) | ![Depot Timur](docs/screenshots/05_depot_timur.jpg) |
-| ![Dialog dengan Mayor Hendra](docs/screenshots/07_dialog.jpg) | ![Toko Kopral Dewi](docs/screenshots/08_toko.jpg) |
-| ![Layar karakter dan keahlian](docs/screenshots/09_karakter.jpg) | ![Peta taktis Lembah Sentosa](docs/screenshots/10_peta.jpg) |
+| ![Main menu](docs/screenshots/01_menu_utama.jpg) | ![Village battle](docs/screenshots/03_pertempuran_desa.jpg) |
+| ![Iron Fortress gate](docs/screenshots/04_benteng_besi.jpg) | ![Phone touch controls](docs/screenshots/11_hp_kontrol_sentuh.jpg) |
 
-**Tampilan di HP** (layar 20:9, kontrol sentuh, renderer Mobile):
-
-![Kontrol layar sentuh di HP](docs/screenshots/11_hp_kontrol_sentuh.jpg)
-
-*(Screenshot diambil dengan software renderer tanpa GPU, jadi pencahayaannya sedikit lebih kasar daripada di perangkat sungguhan.)*
+> This is a beta. Expect bugs. The in-game text is in Indonesian.
 
 ---
 
-## Main di HP Android
+## Play on Android
 
-Butuh HP **Android 7.0 ke atas, 64-bit (ARM64)**. HP kelas menengah ke atas disarankan.
+Needs Android 7.0+ and a 64-bit (ARM64) phone.
 
-### Cara 1: pasang APK
+1. Download `GarudaStrike.apk` from the **Releases** page and open it.
+2. If Android blocks it, allow "Install unknown apps" for your browser or file manager.
+3. Updates install over the old version without losing your save, as long as the APK is signed with the same key.
 
-1. Salin `GarudaStrike.apk` ke HP, lalu buka filenya.
-2. Kalau Android menolak, izinkan **Instal aplikasi tidak dikenal** untuk aplikasi yang membuka file itu (file manager atau browser).
-3. Buka **Garuda Strike** dari layar utama.
+**Touch controls**
 
-### Cara 2: export sendiri dari Godot di HP
-
-Godot versi Android tidak butuh Android SDK maupun JDK untuk export.
-
-1. Buka proyek ini di Godot (Android).
-2. Pasang template export: **Editor → Manage Export Templates → Download and Install**. Versinya harus sama dengan versi Godot-nya.
-3. Buka **Project → Export…**. Preset **Android** sudah ada di proyek ini (nama paket `com.garudastrike.game`, ikon, layar landscape, layar penuh).
-4. Klik **Export Project…**, biarkan **Export With Debug** tercentang, lalu simpan sebagai `GarudaStrike.apk`.
-5. Buka file APK itu untuk memasangnya.
-
-### Cara 3: export dari PC
-
-Godot di PC butuh Android SDK (platform-tools dan build-tools) serta JDK 17, yang diatur di **Editor Settings → Export → Android**. Setelah itu langkahnya sama: **Project → Export… → Android → Export Project**. Panduan lengkapnya ada di [dokumentasi Godot: Exporting for Android](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_android.html).
-
-> **Catatan pemasangan:** APK yang ditandatangani dengan kunci berbeda tidak bisa dipasang menimpa versi lama. Kalau muncul "Aplikasi tidak terpasang", hapus dulu versi lamanya. Simpanan permainan ikut terhapus.
-
-### Kontrol layar sentuh
-
-| Kontrol | Fungsi |
+| Control | Action |
 |---|---|
-| Geser di **separuh kiri** layar | Stik analog: bergerak. Dorong sampai tepi atas (garis emas, **LARI**) untuk berlari |
-| Geser di **separuh kanan** layar | Melihat / membidik. Bisa sambil berlari dengan jari kedua |
-| Tombol **peluru** besar (kanan bawah) | Menembak. Tahan untuk tembakan beruntun; geser jarinya untuk membidik sambil menembak |
-| Tombol **bidik** (lingkaran silang) | ADS / teropong. Ketuk sekali untuk menyalakan, ketuk lagi untuk mematikan |
-| Tombol **panah melingkar** | Isi ulang |
-| Tombol **panah ke atas** | Melompat |
-| Tombol **panah ke bawah** | Jongkok / berdiri |
-| Tombol **granat** | Lempar granat (angka = sisa granat) |
-| Tombol **hati merah** (kiri panel senjata) | Pakai kotak P3K (angka = sisa P3K) |
-| Ketuk **panel senjata** (bawah tengah) | Ganti senjata |
-| Tombol **panah bolak-balik** (bawah peta mini) | Pindah bahu kamera |
-| Ketuk **peta mini** | Peta taktis |
-| Tombol **emas** yang muncul di dekat orang atau benda | Bicara / pakai / ambil. Kalau tertulis **TAHAN**, tahan sampai penuh |
-| Tombol **orang** (kiri atas) | Layar karakter: statistik, keahlian, perlengkapan, misi |
-| Tombol **jeda** (kiri atas) atau tombol **Kembali** HP | Jeda / tutup menu |
+| Left half of screen | Move (push the stick to the top edge to sprint) |
+| Right half of screen | Look / aim |
+| Big bullet button | Shoot (hold for auto fire) |
+| Crosshair button | Aim down sights (tap to toggle) |
+| Arrow buttons | Reload, jump, crouch |
+| Grenade / heart buttons | Throw grenade / use medkit |
+| Tap the weapon panel | Switch weapon |
+| Tap the minimap | Open the map |
+| Gold button near people or items | Talk / use / pick up (hold if it says HOLD) |
 
-Di HP, **bantuan bidik** menarik bidikan sedikit ke arah musuh saat kamu membidik atau menembak. Bisa dimatikan di Pengaturan.
+The game autosaves when you leave the app.
 
-**Pengaturan khusus HP** (menu Pengaturan): sensitivitas geser kamera, ukuran tombol, bantuan bidik, skala antarmuka dan **Batas FPS**. Di HP permainan mulai dengan kualitas **Rendah** dan batas **30 FPS**. Kalau HP-mu kuat, naikkan kualitasnya atau pilih batas 60 FPS.
+### If it's laggy
 
-### Performa di HP (versi 1.2)
+The game starts on **Low** graphics with a **30 FPS** cap on phones. Both can be raised in Settings, but weaker phones should stay on Low. Also:
 
-Versi 1.2 dibuat jauh lebih ringan untuk HP:
+- Turn off battery saver mode, it throttles the CPU and GPU.
+- Close other apps, and don't play while charging if the phone gets hot.
+- Turn on **Show FPS** in Settings if you want to report numbers.
 
-- **Batas 30 FPS** jadi bawaan di HP. Gerakan lebih stabil dan HP tidak cepat panas. Fisika permainan ikut berjalan 30 kali per detik.
-- **Model jauh lebih sederhana (LOD).** Terrain, pohon, batu, prajurit dan senjata otomatis memakai model ringan saat jauh dari kamera. Segitiga yang digambar per frame turun dari sekitar 0,7–1,5 juta menjadi 0,2–0,5 juta, dan di peta bayangan dari sekitar 1 juta menjadi 80–180 ribu.
-- **Shader versi HP.** Terrain tanpa normal map, air tanpa pantulan layar, langit yang tidak dihitung ulang tiap frame, efek layar tanpa salinan layar, dan daun tanpa kilap.
-- **AI dan animasi hemat.** Prajurit yang jauh berpikir dan dianimasikan lebih jarang, dan prajurit yang jauh dari pertempuran diam sampai kamu mendekat. Di area ramai, waktu CPU untuk logika permainan turun sampai sekitar 40%.
-- **Efek hemat.** Lampu kilatan tembakan, bekas peluru dan percikan dibatasi, dan efek yang jauh dari kamera dilewati.
-
-Kalau masih patah-patah:
-
-1. Pakai kualitas **Rendah** dan batas **30 FPS**.
-2. Tutup aplikasi lain dan matikan mode hemat daya, karena mode itu menurunkan kecepatan CPU dan GPU.
-3. Kalau HP mulai panas, istirahat sebentar atau jangan main sambil mengecas. HP yang panas otomatis memperlambat dirinya sendiri.
-
-Permainan tersimpan otomatis saat kamu pindah ke aplikasi lain.
+v1.2 cut the work per frame a lot (distance LODs for terrain, trees, rocks and soldiers, simpler phone shaders, cheaper AI and effects). It was measured on a PC with software rendering, not on a real phone, so results will vary.
 
 ---
 
-## Main di PC
+## Play on PC
 
-1. Pasang **Godot 4** (diuji dengan **4.8**; versi 4.3 ke atas seharusnya bisa, tapi belum dites).
-2. Buka Godot, klik **Import**, lalu pilih file `project.godot` di folder ini.
-3. Saat pertama dibuka, Godot mengimpor semua tekstur dan suara. Ini butuh sekitar setengah menit.
-4. Tekan **F5** (Run Project).
+1. Install **Godot 4** (tested on 4.8).
+2. Open Godot, click **Import**, and pick `project.godot`.
+3. Press **F5**. The first run imports the textures and sounds, which takes about half a minute.
 
-Saat dijalankan, lembah dibangun dulu di balik layar loading (beberapa detik), lalu muncul menu utama.
+Pick a quality level in **Settings** (Low to Ultra). Ultra turns on SDFGI global illumination and needs a strong GPU.
 
-> Grafis: pilih kualitas di **Pengaturan** (Rendah, Sedang, Tinggi, Ultra). Ultra menyalakan pencahayaan global SDFGI dan butuh GPU yang kuat. Kalau FPS rendah, turunkan ke Sedang atau Rendah.
-
-### Kontrol keyboard & mouse
-
-| Tombol | Fungsi |
+| Key | Action |
 |---|---|
-| W A S D | Bergerak |
-| Mouse | Melihat / membidik |
-| Klik kiri | Menembak |
-| Klik kanan | Membidik (ADS), atau teropong untuk senapan runduk |
-| Shift | Berlari (pakai stamina) |
-| Spasi | Melompat |
-| C / Ctrl | Jongkok (lebih akurat, lebih sulit terlihat) |
-| R | Isi ulang |
-| 1 – 5 / roda mouse | Ganti senjata |
-| G | Lempar granat |
-| Q / H | Pakai kotak P3K |
-| E | Bicara, pakai, ambil (beberapa aksi harus ditahan) |
-| V | Pindah bahu kamera |
-| Tab / I | Layar karakter: statistik, keahlian, perlengkapan, misi |
-| M | Peta taktis |
-| Esc | Jeda / kembali |
+| W A S D | Move |
+| Mouse | Look / aim |
+| Left click / Right click | Shoot / aim down sights |
+| Shift | Sprint |
+| Space | Jump |
+| C or Ctrl | Crouch |
+| R | Reload |
+| 1-5 or mouse wheel | Switch weapon |
+| G | Throw grenade |
+| Q or H | Use medkit |
+| E | Talk / use / pick up |
+| V | Swap camera shoulder |
+| Tab or I | Character screen |
+| M | Map |
+| Esc | Pause |
 
 ---
 
-## Cara bermain
+## How to play
 
-Kamu mulai di **Posko Garuda** (barat daya lembah). Bicara dengan perwira bertanda **!** untuk menerima misi. Tanda **?** berarti misi siap dilaporkan.
+You start at **Garuda Camp**. Talk to the officer marked **!** to get missions. **?** means a mission is ready to turn in.
 
-**Misi utama** (dari Mayor Hendra):
-1. **Operasi Fajar**: rebut Desa Karang.
-2. **Mata dan Telinga**: hancurkan menara radio di Bukit Elang. Selama menara berdiri, musuh bisa memanggil bala bantuan.
-3. **Api di Gudang**: hancurkan tiga tumpukan amunisi di Depot Timur.
-4. **Kepala Ular**: serbu Benteng Besi, hancurkan tank *Raksasa* dan lumpuhkan Kolonel Draven.
+**Main missions** (from Major Hendra)
+1. **Operation Dawn**: capture Karang Village.
+2. **Eyes and Ears**: destroy the radio tower on Eagle Hill. While it stands, the enemy can call reinforcements.
+3. **Fire in the Warehouse**: blow up the three ammo piles at the East Depot.
+4. **Head of the Snake**: storm the Iron Fortress, destroy the *Giant* tank and take out Colonel Draven.
 
-**Misi sampingan**:
-- **Dokumen Rahasia** (Letnan Sari): kumpulkan 5 dokumen intel, satu di tiap pos musuh.
-- **Pemburu** (Sersan Bayu): lumpuhkan 30 tentara Legiun.
+**Side missions:** collect 5 intel documents (Lt. Sari) and take down 30 Legion soldiers (Sgt. Bayu).
 
-**NPC lain di posko:**
-- **Kopral Dewi** menjual senjata, peningkatan, amunisi dan perlengkapan.
-- **Dokter Rahmat** merawat luka sampai penuh.
+Clearing a zone captures it: the flag changes, you get XP and credits, and friendly troops hold it. Two squad mates fight with you and respawn at camp after a minute. If you die, press Space (or tap the screen on phones) to get pulled back to camp for 10% of your credits.
 
-Setiap wilayah yang dibersihkan dari musuh **direbut**: bendera berganti menjadi Garuda, kamu dapat XP dan kredit, dan pasukan kawan ikut menjaga wilayah itu.
+**RPG stuff**
+- Level up to 20. Each level gives a skill point for 5 skills: Vitality, Marksman, Endurance, Logistics and Armor.
+- 5 weapons (pistol, assault rifle, shotgun, sniper rifle, rocket launcher), each upgradeable 3 times at Corporal Dewi's shop.
+- Medkits, grenades and armor plates. Enemies drop ammo, credits, and sometimes medkits and grenades.
+- Difficulty: Easy, Normal, Hard.
+- Save from the pause menu. "Continue" loads the last save. Captured zones, destroyed buildings and collected documents are saved too.
 
-Dua prajurit regu (**Pratu Joko** dan **Prada Wayan**) ikut bertempur bersamamu. Kalau gugur, mereka diganti dari posko setelah satu menit.
-
-Kalau kamu gugur, tekan **Spasi** (di HP: **ketuk layar**) untuk dievakuasi ke posko. Biayanya 10% kredit.
-
----
-
-## Sistem RPG
-
-- **Level & XP**: dari melumpuhkan musuh (+bonus tembakan kepala), menemukan dokumen intel, merebut wilayah dan menyelesaikan misi. Level maksimum 20.
-- **Keahlian**: setiap naik level dapat 1 poin. Ada 5 keahlian, masing-masing sampai tingkat 5:
-
-  | Keahlian | Efek |
-  |---|---|
-  | Vitalitas | +HP maksimum |
-  | Penembak Jitu | +damage, peluru lebih presisi |
-  | Ketahanan | +stamina, lari lebih cepat |
-  | Logistik | Isi ulang lebih cepat, +kapasitas amunisi |
-  | Baja | Damage diterima berkurang, +kapasitas granat |
-
-- **Senjata**: P-9 Pistol, AR-7 Senapan Serbu, SG-12 Shotgun, DMR-50 Runduk dan RL-4 Peluncur Roket. Tiap senjata bisa ditingkatkan sampai 3 kali (per tingkat: damage +12%, magasin +20%, isi ulang 8% lebih cepat).
-- **Perlengkapan**: kotak P3K, granat dan pelat rompi (armor).
-- **Rampasan**: musuh menjatuhkan amunisi, kredit, kadang P3K dan granat.
-- **Simpan / Muat**: lewat menu jeda (Esc, atau tombol jeda di HP). "Lanjutkan" di menu utama memuat simpanan terakhir. Permainan juga tersimpan otomatis saat melapor misi, dan di HP saat aplikasi ditinggal. Wilayah yang direbut, bangunan yang hancur dan dokumen yang diambil ikut tersimpan.
-- **Tingkat kesulitan**: Mudah, Normal, Sulit. Memengaruhi akurasi musuh dan damage yang kamu terima.
+**Enemies:** Legion soldiers, heavy gunners, snipers (watch for the scope glint), officers, the colonel, and the tank (only explosives hurt it). They see and hear you, take cover, throw grenades and search where they last saw you.
 
 ---
 
-## Musuh
+## Project layout
 
-| Musuh | Ciri |
+```
+project.godot, export_presets.cfg   project and Android export settings
+scripts/   game code (world, actors, combat, game logic, UI, autoloads)
+shaders/   terrain, water, grass, foliage, sky, screen effects
+assets/    textures and audio made by the scripts in tools/
+tools/     Python asset generators (needs numpy, scipy, Pillow, soundfile)
+```
+
+Handy command line flags (put them after `--`):
+
+| Flag | What it does |
 |---|---|
-| Prajurit Legiun | Senapan serbu, paling banyak |
-| Penembak Berat | Senapan mesin, HP besar |
-| Penembak Runduk | Jarak jauh. Lensa teropongnya berkilau, jadi itu tanda bahaya |
-| Perwira Legiun | SMG, cepat dan agresif |
-| Kolonel Draven | Bos di Benteng Besi |
-| Tank *Raksasa* | Hanya bisa dirusak ledakan (roket/granat). Meriamnya mematikan |
+| `--playtest` | Auto-simulates a battle and prints what the AI does |
+| `--touch --phone` | Test the phone layout on a PC |
+| `--lite` | Force the phone graphics path on a PC |
+| `--perftest` | Measure CPU time, draw calls and triangles (run it in a window, not `--headless`) |
 
-Perilaku AI:
-- **Melihat dan mendengar**: punya sudut pandang, mengecek garis pandang, dan mendengar tembakan serta ledakan. Kewaspadaannya naik bertahap, tidak langsung tahu posisimu.
-- **Bertempur**: bergerak menyamping, jongkok, menjaga jarak, melempar granat, dan mencarimu di posisi terakhir kamu terlihat.
-- **Akurasi**: tembakan mereka makin tepat seiring waktu, dan perlindungan benar-benar menahan peluru.
-- **Bala bantuan**: datang lewat radio selama menara di Bukit Elang masih berdiri.
+Compile check for all scripts: `godot --headless --path . -s res://scripts/debug/check_all.gd`
+
+To build the APK yourself, set up the Android SDK and JDK 17 in **Editor Settings > Export > Android**, then **Project > Export > Android**. See the [Godot docs](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_android.html).
 
 ---
 
-## Isi proyek
+## Known limitations
 
-```
-project.godot               pengaturan proyek (PC + Android)
-export_presets.cfg          preset export Android (siap pakai)
-icon.svg                    ikon proyek
-scenes/main.tscn            scene utama (semuanya dibangun lewat kode)
-scripts/
-  main.gd                   alur: loading → menu utama → permainan
-  autoload/                 GS (status RPG, simpan/muat, pengaturan, mode sentuh), Audio, FX
-  world/                    terrain, vegetasi, bangunan, jalan, sungai, langit, navmesh
-  gen/                      pembuat model: prajurit, senjata, kendaraan, material
-  actors/                   pemain, AI prajurit, NPC, tank, animasi prosedural
-  combat/                   balistik, granat, roket, objek yang bisa dihancurkan
-  game/                     data (senjata, misi, dialog), director, pickup, interaksi
-  ui/                       HUD, kontrol sentuh, minimap & peta, dialog, toko, layar karakter, menu
-  debug/                    alat uji otomatis dan pembuat ikon (tidak dipakai saat bermain)
-shaders/                    terrain, air, rumput, dedaunan, langit, bendera, efek layar
-assets/textures, assets/audio   hasil generator Python
-assets/icons/               ikon aplikasi Android, layar pembuka dan lambang elang
-tools/                      generator aset (Python)
-docs/screenshots/           screenshot untuk README (diabaikan Godot lewat .gdignore)
-```
-
-### Membuat ulang aset
-
-Butuh Python 3 dengan `numpy`, `scipy`, `Pillow` dan `soundfile`:
-
-```
-python3 tools/gen_textures.py
-python3 tools/gen_audio.py
-python3 tools/fix_imports.py   # setelah Godot membuat file .import
-```
-
-Ikon, layar pembuka dan lambang dibuat ulang dengan Godot sendiri:
-
-```
-godot --headless --path . -s res://scripts/debug/make_icons.gd
-```
-
-### Mode uji (untuk pengembang)
-
-Tambahkan argumen setelah `--` saat menjalankan Godot dari terminal:
-
-| Argumen | Fungsi |
-|---|---|
-| `--test` | Bangun dunia, cetak statistik node & jalur navigasi, lalu keluar |
-| `--playtest` | Simulasi pertempuran otomatis, cetak perilaku AI (bisa `--headless`) |
-| `--gameshots` | Ambil screenshot gameplay ke `../shots/` |
-| `--uishots` | Telusuri semua menu & layar UI dan ambil screenshot |
-| `--savetest` | Uji simpan → muat lewat reload scene sungguhan (bisa `--headless`) |
-| `--rigtest` | Jejeran model prajurit dalam berbagai pose |
-| `--touch` | Paksa mode layar sentuh di PC (kontrol sentuh, tanpa mouse) |
-| `--phone` | Anggap layarnya seukuran HP (dipakai bersama `--touch`) |
-| `--touchtest` | Uji semua kontrol sentuh dengan sentuhan tiruan, beberapa jari sekaligus (bisa `--headless`) |
-| `--lite` | Paksa jalur grafis versi HP di PC |
-| `--perftest` | Ukur performa di beberapa titik: waktu CPU, waktu frame, draw call dan segitiga (layar dan bayangan). Tambah `--quick` untuk versi singkat, `--top` untuk daftar mesh terberat. Jalankan di jendela (bukan `--headless`) supaya hitungan segitiganya benar |
-| `--shots` | Ambil screenshot dari sudut kamera tetap ke `../shots/`, misalnya `--view=overview,village` |
-
-Contoh:
-
-```
-godot --path . -- --playtest
-godot --headless --fixed-fps 60 --path . -- --touch --phone --touchtest
-godot --path . -- --touch --phone      # coba tampilan HP di PC (mouse meniru satu jari)
-godot --rendering-method mobile --path . -- --touch --phone --perftest --quick   # ukur performa dengan setelan HP
-```
-
-Cek kompilasi semua skrip sekaligus: `godot --headless --path . -s res://scripts/debug/check_all.gd`
-
----
-
-## Catatan jujur / keterbatasan
-
-- **Bukan grafis AAA.** Semua model dibuat dari kode, bukan dipahat seniman. Pencahayaan, material PBR, kabut, bayangan dan efeknya digarap supaya terlihat serealistis mungkin, tapi tetap terlihat seperti game indie bergaya *low-poly realistis*.
-- **Animasi prosedural.** Gerakan prajurit (jalan, lari, membidik, jongkok, terkena tembakan, jatuh) dihitung lewat kode, bukan motion capture. Hasilnya cukup hidup, tapi tidak semulus game besar.
-- **Belum dimainkan manusia di perangkat sungguhan.** Lingkungan pembuatannya tanpa kartu grafis, tanpa mouse/keyboard dan tanpa HP. Semua sistem sudah diuji otomatis: AI, pertempuran, perebutan wilayah, tank, bos, semua menu, simpan/muat, dan semua kontrol sentuh (dengan sentuhan tiruan). Tampilan HP dicek di layar 20:9. Yang belum teruji: performa di PC dan HP sungguhan, serta rasa kontrol dan keseimbangan tingkat kesulitan. Kalau terasa terlalu susah atau gampang, angka-angkanya ada di `scripts/game/data.gd`.
-- **HP:** grafis versi HP lebih sederhana (tanpa SSAO, SSR dan SDFGI; bayangan, rumput dan detail di kejauhan dikurangi). Optimasi versi 1.2 diukur dengan renderer Mobile di PC tanpa GPU, belum di HP sungguhan, jadi angka FPS di HP-mu bisa berbeda. Kalau masih patah-patah, ikuti tips di bagian **Performa di HP**.
-- **Satu peta**, tanpa dukungan gamepad, dan dialog berupa teks (tanpa suara).
-- Dunia dibangun ulang tiap kali permainan dimuat. Ini cepat (beberapa detik di PC) karena semuanya prosedural.
-- Simpanan dari versi lama (*Garis Depan*) tidak terbaca lagi karena nama game dan file simpanannya berubah.
-
-Selamat bertugas, prajurit. 🦅
+- Not AAA graphics. Everything is generated from code, so it looks like a stylized low-poly game.
+- Animations are procedural (no motion capture).
+- Never played on a real PC or phone by a person during development. Everything was tested automatically (AI, combat, menus, save/load, touch controls), but real-device performance and game balance are unverified. Balance numbers are in `scripts/game/data.gd`.
+- One map, no gamepad support, and dialogue is text only.
